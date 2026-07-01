@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishGuard // URL &amp; Email Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="scan-grid" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <span class="brand-name">PhishGuard</span>
+  </div>
+  <div class="topbar-status">
+    <span class="dot" id="model-dot"></span>
+    <span id="model-status">models loaded</span>
+  </div>
+</header>
+
+<main class="console">
+  <section class="console-intro">
+    <p class="eyebrow">threat triage console</p>
+    <h1>Paste a link or an email. Get a verdict, not a guess.</h1>
+    <p class="subhead">Runs entirely on locally trained models — a Random Forest over URL structure, and a text classifier over language patterns. No data leaves this app.</p>
+  </section>
+
+  <section class="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="url" role="tab" aria-selected="true">URL</button>
+      <button class="tab" data-tab="email" role="tab" aria-selected="false">Email</button>
+    </div>
+
+    <div class="tab-body">
+      <div class="tab-pane active" id="pane-url">
+        <label class="field-label" for="url-input">URL to scan</label>
+        <input id="url-input" class="input" type="text" placeholder="e.g. http://paypa1-secure.verify-account.tk/login" autocomplete="off" spellcheck="false">
+        <div class="examples">
+          <span>try:</span>
+          <button class="chip" data-fill="url" data-value="https://www.wikipedia.org/wiki/Phishing">a legit URL</button>
+          <button class="chip" data-fill="url" data-value="http://192.168.4.22/secure/login.php?id=8841">a suspicious one</button>
+        </div>
+        <button class="scan-btn" id="scan-url-btn">
+          <span class="scan-btn-label">Scan URL</span>
+        </button>
+      </div>
+
+      <div class="tab-pane" id="pane-email">
+        <label class="field-label" for="email-input">Email text to scan</label>
+        <textarea id="email-input" class="input textarea" rows="6" placeholder="Paste the full email body here, links included…" spellcheck="false"></textarea>
+        <div class="examples">
+          <span>try:</span>
+          <button class="chip" data-fill="email" data-value="Hi team, attaching the notes from today's standup. Let me know if I missed anything before Friday.">a legit email</button>
+          <button class="chip" data-fill="email" data-value="URGENT: Your account has been suspended. Verify your identity now at http://account-verify.paypa1.tk/login or lose access permanently.">a suspicious one</button>
+        </div>
+        <button class="scan-btn" id="scan-email-btn">
+          <span class="scan-btn-label">Scan email</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <div class="sweep" id="sweep"></div>
+    <div class="result-inner" id="result-inner"></div>
+  </section>
+
+  <section class="disclaimer">
+    <p>Trained on synthetic pattern data for demonstration. Swap in real phishing/legit datasets (PhishTank, Cisco Umbrella, Nazario corpus) before relying on this for production security decisions.</p>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
